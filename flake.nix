@@ -2,6 +2,19 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     flake-parts.url = "github:hercules-ci/flake-parts";
+
+    # Upstream axctl ships an outdated vendor hash, so ambxst builds from
+    # this local wrapper until the fix is available upstream.
+    axctl-src = {
+      url = "github:Axenide/axctl/982538d5f2257adeaf17880b7a7309c057f868e7";
+      flake = false;
+    };
+
+    axctl = {
+      url = "path:./packages/axctl";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.axctl-src.follows = "axctl-src";
+    };
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=v0.7.0";
 
     stylix = {
@@ -27,6 +40,7 @@
     ambxst-conf = {
       url = "github:Joaoferraz-byte/ambxst-conf";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.ambxst.inputs.axctl.follows = "axctl";
     };
 
     xournal-conf = {

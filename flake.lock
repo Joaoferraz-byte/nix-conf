@@ -2,7 +2,9 @@
   "nodes": {
     "ambxst": {
       "inputs": {
-        "axctl": "axctl",
+        "axctl": [
+          "axctl"
+        ],
         "nixpkgs": [
           "ambxst-conf",
           "nixpkgs"
@@ -46,12 +48,25 @@
     },
     "axctl": {
       "inputs": {
+        "axctl-src": [
+          "axctl-src"
+        ],
         "nixpkgs": [
-          "ambxst-conf",
-          "ambxst",
           "nixpkgs"
         ]
       },
+      "locked": {
+        "path": "./packages/axctl",
+        "type": "path"
+      },
+      "original": {
+        "path": "./packages/axctl",
+        "type": "path"
+      },
+      "parent": []
+    },
+    "axctl-src": {
+      "flake": false,
       "locked": {
         "lastModified": 1794979831,
         "narHash": "sha256-56mwHefLlxK+j/+JByiXZ4bjX1xiwoRAUv0eJ259j4c=",
@@ -63,6 +78,7 @@
       "original": {
         "owner": "Axenide",
         "repo": "axctl",
+        "rev": "982538d5f2257adeaf17880b7a7309c057f868e7",
         "type": "github"
       }
     },
@@ -459,6 +475,8 @@
     "root": {
       "inputs": {
         "ambxst-conf": "ambxst-conf",
+        "axctl": "axctl",
+        "axctl-src": "axctl-src",
         "biblio-ai": "biblio-ai",
         "flake-parts": "flake-parts",
         "home-manager": "home-manager",
