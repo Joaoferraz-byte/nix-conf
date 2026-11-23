@@ -1,6 +1,5 @@
 { inputs, ... }: {
-  flake.nixosModules.flatpak = { ... }:
-    {
+  flake.nixosModules.flatpak = { ... }: {
       imports = [
         inputs.nix-flatpak.nixosModules.nix-flatpak
       ];
@@ -24,9 +23,22 @@
         ];
 
         packages = [
-          { appId = "org.vinegarhq.Sober"; origin = "flathub"; }
-          { appId = "net.audiorelay.AudioRelay"; origin = "flathub"; }
-          { appId = "org.freesmlauncher.FreesmLauncher"; origin = "freesmlauncher"; }
+          {
+            appId = "org.vinegarhq.Sober";
+            origin = "flathub";
+          }
+          {
+            appId = "net.audiorelay.AudioRelay";
+            origin = "flathub";
+          }
+          {
+            appId = "ai.storyteller.wordcraft";
+            origin = "flatpark";
+          }
+          {
+            appId = "org.freesmlauncher.FreesmLauncher";
+            origin = "freesmlauncher";
+          }
         ];
 
         # Keep declarative installs convergent without deleting unrelated apps

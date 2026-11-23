@@ -10,8 +10,9 @@
     specialArgs = { inherit inputs self; };
     modules = [
       {
-        # The built-in Latitude keyboard is Irish; configured external
-        # devices receive the Brazilian ABNT2 layout at the niri input layer.
+        # Niri exposes a single global XKB layout. Both the built-in and
+        # external keyboards use Irish; keyd only adds external-keyboard
+        # punctuation and shortcut mappings.
         desktop.profile.keyboardLayout = "ie";
         desktop.profile.keyboardVariant = "";
         desktop.profile.consoleKeyMap = "ie";

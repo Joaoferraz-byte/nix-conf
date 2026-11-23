@@ -411,6 +411,10 @@ write_mount_table_config() {
     printf '\n  swapDevices = [\n'
     while read -r swap_source _; do
       [ -n "$swap_source" ] || continue
+      # zram is configured by NixOS, not a persistent swap device.
+      case "$swap_source" in
+        /dev/zram*) continue ;;
+      esac
       [ -e "$swap_source" ] || continue
       swap_stable="$(stable_device_path "$swap_source")"
       printf '    { device = "%s"; }\n' "$swap_stable"

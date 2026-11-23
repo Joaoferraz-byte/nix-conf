@@ -10,10 +10,8 @@
         programs.gpu-screen-recorder.enable = true;
 
         environment.systemPackages = with pkgs; [
-          xwayland-satellite
           brightnessctl
           wev
-          wl-clipboard
           wl-clip-persist
           grim
           slurp

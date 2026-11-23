@@ -122,7 +122,7 @@
             grep -Fq 'match app-id=r#"^org\.wezfurlong\.wezterm$"#' "$config"
             grep -Fq 'default-window-height { proportion 1.0; }' "$config"
             grep -Fq 'match app-id=r#"^org\.vinegarhq\.Sober$"#' "$config"
-            grep -Fq 'width 3.0' "$config"
+            grep -Fq 'offset 3.0' "$config"
             grep -Fq 'spawn-at-startup "''${startAmbxst}/bin/livara-start-ambxst"' "$config"
             grep -Fq 'include optional=true "''${config.xdg.configHome}/niri/axctl.generated.kdl"' "$config"
             grep -Fq 'Mod+Shift+S repeat=false { spawn "ambxst" "run" "screenshot"; }' "$config"

@@ -36,10 +36,6 @@
       powerOnBoot = true;
       settings.General.Experimental = true;
     };
-    # Bluetooth is exposed through the desktop session/BlueZ integration; do not start
-    # Blueman's tray applet as a duplicate background application.
-    services.blueman.enable = false;
-
     # Locale
     time.timeZone = "America/Sao_Paulo";
     i18n.defaultLocale = "en_US.UTF-8";

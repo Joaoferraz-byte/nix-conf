@@ -22,7 +22,7 @@ The root `flake.nix` imports the evaluated module surface explicitly. A reusable
 | `monitors.nix` | Host-specific output rules; `myMachine` intentionally uses runtime monitor discovery. |
 | `session.nix` | Session directories and user-session boundaries; shell idle/lock policy belongs to Ambxst. |
 | `themes.nix` | Stylix cursor boundary, Kora icon policy and stable desktop appearance. |
-| `applications.nix` | Applications, XDG associations, NixVim and browser profile contracts. |
+| `applications.nix` | Applications, XDG associations, NixVim, browser profile contracts and Xournal++ activation. |
 | `sync.nix` | Independent Vault synchronization service and timer; wallpapers remain local Ambxst data. |
 
 ## Ambxst and visual API
@@ -33,7 +33,7 @@ The central theme flow is:
 
 > Ambxst `~/.cache/ambxst/colors.json` → `ambxst-conf` semantic palette bridge → `$XDG_STATE_HOME/livara/theme/palette.dark.json` → shell-conf application adapters.
 
-`shell-conf` owns native GTK, Qt, Firefox, Zen Browser, WezTerm, Fastfetch, btop and KDE contracts, plus formats not covered by those adapters, including Freesm Launcher, Heroic, Foliate, Xournal++, Vesktop and the Hydra export staging tree. Android Studio is installed without a repository-owned theme plugin or editor color scheme. Hydra's Appearance database remains application-owned and is not mutated by the adapter. The Livara Home Manager profile provides Nautilus and Spotify through Spicetify-Nix. Generated state is mutable runtime data and is never copied into the source tree.
+`shell-conf` owns native GTK, Qt, Firefox, Zen Browser, WezTerm, Fastfetch, btop and KDE contracts, plus formats not covered by those adapters, including Freesm Launcher, Heroic, Foliate, Xournal++, Vesktop and the Hydra export staging tree. Android Studio is installed without a repository-owned theme plugin or editor color scheme. Hydra's Appearance database remains application-owned and is not mutated by the adapter. The Livara Home Manager profile provides Nautilus and the configured desktop applications. Generated state is mutable runtime data and is never copied into the source tree.
 
 Ambxst owns its pinned upstream runtime and capture UI; `shell-conf` contributes only shell-independent adapters. The active composition does not import a compatibility shell or a Noctalia plugin set. Plugin source is immutable; plugin settings and runtime state remain user data.
 
@@ -43,7 +43,7 @@ Ambxst owns its pinned upstream runtime and capture UI; `shell-conf` contributes
 
 ## Input and rebuild boundaries
 
-The XKB of Niri, system locale, console keymap and keyd are separate layers. `features/keyd.nix` owns external Aitek Delta TM6101 remapping; Niri owns compositor navigation and Ambxst lifecycle. The modules must not redefine the same physical key in unrelated layers without an explicit host condition.
+The XKB of Niri, system locale, console keymap and keyd are separate layers. Niri applies one global XKB layout to every keyboard; `features/keyd.nix` owns additional shortcuts/punctuation for the external Aitek Delta TM6101. Niri owns compositor navigation and Ambxst lifecycle. The modules must not redefine the same physical key in unrelated layers without an explicit host condition.
 
 `install.sh` owns the normal workflow. It refuses to run as root, checks Git permissions and conflict state, validates or reuses hardware, and invokes `nixos-rebuild` with the locked flake. The low-cost flake, module-parse and Niri validation gates are documented operator checks and are not silently executed by the installer. The hardware generator supports ext4 and Btrfs without formatting, repartitioning, guessing devices or changing ACPI parameters.
 
@@ -54,9 +54,10 @@ The minimum gate for a feature or host change is:
 ```bash
 git diff --check
 find scripts -maxdepth 1 -type f -name '*.sh' -print0 | xargs -0 -n1 bash -n
-sudo nix-instantiate --parse home/livara/home.nix
-sudo nix-instantiate --parse home/livara/niri.nix
-sudo nix-instantiate --parse modules/hosts/common-desktop.nix
+nix-instantiate --parse home/livara/home.nix
+nix-instantiate --parse home/livara/niri.nix
+nix-instantiate --parse modules/hosts/common-desktop.nix
+nix build .#checks.x86_64-linux.niri-window-contract
 ```
 
 Then evaluate or build each affected host on a machine with sufficient Nix store capacity:

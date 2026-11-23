@@ -30,9 +30,7 @@ in
   # Home Manager may replace the store-backed config symlink atomically; ask the
   # running compositor to load the new file without requiring a new login.
   home.activation.reloadNiriConfig = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
-    if command -v niri >/dev/null 2>&1; then
-      $DRY_RUN_CMD niri msg action load-config-file --path "${config.xdg.configHome}/niri/config.kdl" || true
-    fi
+    $DRY_RUN_CMD ${pkgs.niri}/bin/niri msg action load-config-file --path "${config.xdg.configHome}/niri/config.kdl" || true
   '';
 
   systemd.user.services.livara-niri-border-reload = {
@@ -185,14 +183,12 @@ in
       Mod+Space repeat=false { spawn "ambxst" "run" "launcher"; }
       Mod+Return repeat=false { spawn "wezterm" "start" "--always-new-process" "--cwd" "${home}"; }
       Mod+W repeat=false { spawn "${home}/.local/share/livara/scripts/open-zen.sh"; }
-      Mod+Alt+W repeat=false { spawn "${home}/.local/share/livara/scripts/open-zen.sh"; }
       Mod+E repeat=false { spawn "nautilus" "--new-window"; }
       ${lib.optionalString studyPlannerEnabled ''Mod+D repeat=false { spawn "livara-study-planner" "gui"; }''}
       Mod+N repeat=false { spawn "${home}/.local/share/livara/scripts/open-nixos-nvim.sh"; }
       Mod+F repeat=false { fullscreen-window; }
       Mod+F11 repeat=false { fullscreen-window; }
       Mod+Q repeat=false { close-window; }
-      Mod+Alt+H repeat=false { spawn "${home}/.local/share/livara/scripts/open-nixos-nvim.sh"; }
 
       Mod+Left { focus-column-left; }
       Mod+Down { focus-window-down; }

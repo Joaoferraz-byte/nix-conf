@@ -8,7 +8,7 @@
 | --- | --- | --- | --- |
 | Versioned source | `~/Projects/xournal-conf/xournalpp/` | `xournal-conf` | Reviewed settings, toolbar, palette and LaTeX template |
 | Native editable profile | `~/.config/xournalpp/` | Home Manager activation + Xournal++ | Writable source consumed directly by Xournal++ |
-| Legacy migration source | `~/.config/nixos/xournalpp/` | One-time activation migration | Read only when the native file does not exist |
+| Legacy checkout | `~/.config/nixos/xournalpp/` | Not consulted | Historical checkout only |
 | GTK preferences | `~/.config/gtk-3.0/settings.ini` and `~/.config/gtk-4.0/settings.ini` | `shell-conf` | Stable icon-theme and dark-mode preferences; the native GTK/libadwaita stylesheet remains toolkit-owned |
 
 The application settings and toolbar are intentionally seeded only when the native editable files do not exist. This allows the Xournal++ interface to modify them without every activation overwriting the user’s work. The requested `defaultSaveName=%F` convention is a narrow declarative policy: activation converges that one property in an existing profile, while other UI-editable settings remain untouched. The static Livara fallback palette remains available from the flake input, while the Ambxst runtime palette is validated from `~/.cache/ambxst/colors.json` and adapted dynamically by `shell-conf`. The runtime adapter updates only the managed visual properties (`colorPalette`, canvas/selection colors and graph page-template colors) in the editable owner, never the rest of `settings.xml`.
@@ -29,7 +29,7 @@ cd ~/.config/nixos
 ./scripts/sync-xournalpp-config.sh --pull ~/Projects/xournal-conf
 ```
 
-Restart Xournal++ after a pull. The canonical editable files are now under `~/.config/xournalpp/`, which is the native profile consumed by Xournal++. A previous `~/.config/nixos/xournalpp/` checkout is migrated only when the native file is absent; it is not an active second source of truth.
+Restart Xournal++ after a pull. The canonical editable files are under `~/.config/xournalpp/`, which is the native profile consumed by Xournal++. A previous `~/.config/nixos/xournalpp/` checkout is not consulted and is not a second source of truth. During activation, Home Manager seeds `settings.xml`, `toolbar.ini` and the fallback palette only when they are absent, then aligns `defaultSaveName` to `%F`; it does not overwrite other UI-editable properties.
 
 ## Current profile decisions
 

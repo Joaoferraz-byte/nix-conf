@@ -77,10 +77,7 @@ in
   '';
 
   # Profile icon for AccountsService and greeter profile cards.
-  home.file.".face.icon" = {
-    source = ./assets/livara-profile-icon.jpg;
-    force = true;
-  };
+  home.file.".face.icon".source = ./assets/livara-profile-icon.jpg;
 
   home.activation.livaraDataDirectories = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     $DRY_RUN_CMD mkdir -p "${booksDirectory}" "${gamesDirectory}" \

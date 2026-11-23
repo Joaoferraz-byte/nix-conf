@@ -21,7 +21,7 @@
         enable = true;
         wayland.enable = true;
         theme = "clockwork";
-        extraPackages = sddmDependencies;
+        extraPackages = sddmDependencies ++ [ pkgs.bibata-cursors ];
         settings = {
           Theme = {
             CursorTheme = "Bibata-Modern-Classic";
@@ -33,7 +33,6 @@
         pkgs.bibata-cursors
       ];
 
-      security.pam.services.sddm.enableGnomeKeyring = true;
       services.accounts-daemon.enable = true;
     };
 }

@@ -7,9 +7,6 @@
       enable = true;
       allowedUDPPorts = [ 5353 ]; # mDNS
       allowPing = true;
-      extraCommands = ''
-        iptables -A FORWARD -m state --state RELATED,ESTABLISHED -j ACCEPT
-      '';
     };
 
     # Kernel hardening

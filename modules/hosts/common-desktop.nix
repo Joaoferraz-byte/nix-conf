@@ -93,23 +93,16 @@
           "2606:4700:4700::1001"
         ];
         programs.dconf.enable = true;
+        security.rtkit.enable = true;
         services.gvfs.enable = true;
         services.udisks2.enable = true;
         networking.networkmanager.enable = lib.mkDefault true;
         environment.systemPackages = [ pkgs.networkmanager gparted ];
         environment.etc."systemd/system-sleep/livara-networkmanager-wifi".source = wifiResumeHook;
 
-        # Shared overlays applied to every host importing commonDesktop.
+        # The local Nautilus patch adds the session-owned bookmark icon map.
         nixpkgs.overlays = [
           (final: prev: {
-            libdisplay-info_0_2 = final.libdisplay-info;
-            # gradience was removed from nixpkgs; no-op compatibility command.
-            gradience = prev.writeShellScriptBin "gradience" ''
-              echo "gradience was removed from nixpkgs; using a no-op compatibility command." >&2
-            '';
-            # Nautilus' upstream bookmark model does not expose a declarative
-            # per-bookmark symbolic icon. The small local patch reads the
-            # session-owned URI -> icon map and changes only symbolic-icon.
             nautilus = prev.nautilus.overrideAttrs (old: {
               patches = (old.patches or []) ++ [ ../packages/nautilus-bookmark-icons.patch ];
             });
@@ -151,7 +144,7 @@
             userName = cfg.userName;
             desktopProfile = cfg;
             shellName = "Ambxst";
-            ambxstPackage = inputs.ambxst-conf.packages.${pkgs.system}.default;
+            ambxstPackage = inputs.ambxst-conf.packages.${pkgs.stdenv.hostPlatform.system}.default;
           };
           sharedModules = [
             inputs.stylix.homeModules.stylix
