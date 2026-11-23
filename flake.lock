@@ -503,11 +503,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1790114460,
-        "narHash": "sha256-+gORCgE1HQ0Y2i0YYXmhq/sSGgRrQRQyZT1B2G63oMY=",
+        "lastModified": 1791046202,
+        "narHash": "sha256-KJxDJIxEzZVyLxDR6HXpZvWOiZO5YYDQ5mC6zVsu8Jw=",
         "owner": "Joaoferraz-byte",
         "repo": "shell-conf",
-        "rev": "bfdbf89efa1036cc075921eb7cdc8a4a92e85d13",
+        "rev": "abe66e4a060edda4da3abcd56f08c3f33dddc3ef",
         "type": "github"
       },
       "original": {
