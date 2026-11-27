@@ -49,6 +49,8 @@
         wezterm
         inotify-tools
         fastfetch
+
+        curseforge
       ];
     };
 }
