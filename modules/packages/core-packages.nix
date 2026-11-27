@@ -1,4 +1,4 @@
-{ ..., curseforge }: {
+{ curseforge, ... }: {
   flake.nixosModules.corePackages =
     { pkgs, ... }:
     let
