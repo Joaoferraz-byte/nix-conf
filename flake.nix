@@ -106,7 +106,7 @@
             config.allowUnfree = true;
             overlays = [
               (final: prev: {
-                curseforge = inputs.curseforge.packages.${system}.curseforge;
+                curseforge = inputs.curseforge.packages.${system}.default;
               })
             ];
           };
