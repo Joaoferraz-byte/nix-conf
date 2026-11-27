@@ -418,7 +418,7 @@ in
       xournalpp
       easyeffects
     ]
-    ++ lib.optionals studyPlannerEnabled [ studyPlanner ]
+    ++ lib.optionals studyPlannerEnabled [ studyPlanner ];
 
   # Native Xournal++ files are mutable; seed them once after HM links exist and
   # keep only the document-name preference aligned on later activations.

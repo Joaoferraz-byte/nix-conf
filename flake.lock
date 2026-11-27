@@ -150,23 +150,23 @@
         "type": "github"
       }
     },
-    "biblio-ai": {
+    "curseforge": {
       "inputs": {
         "nixpkgs": [
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1790696711,
-        "narHash": "sha256-rj1nlAYkun1UIQH2Rtb/pQug/3sw++ko/4VqHzNg2ZY=",
-        "owner": "joaoferraz4986-dot",
-        "repo": "biblio-ai",
-        "rev": "7d30e64e655d0834e04d0d123f08d468ab70a2b4",
+        "lastModified": 1795546744,
+        "narHash": "sha256-xghVpAw67nJclm1V63Jz7Hpk18mzifa9H9Rj/u4uFEY=",
+        "owner": "spitfire05",
+        "repo": "curseforge-appimage-nix",
+        "rev": "9781a194a9c18e63be8b8a86a92a277e98ff50f7",
         "type": "github"
       },
       "original": {
-        "owner": "joaoferraz4986-dot",
-        "repo": "biblio-ai",
+        "owner": "spitfire05",
+        "repo": "curseforge-appimage-nix",
         "type": "github"
       }
     },
@@ -477,7 +477,7 @@
         "ambxst-conf": "ambxst-conf",
         "axctl": "axctl",
         "axctl-src": "axctl-src",
-        "biblio-ai": "biblio-ai",
+        "curseforge": "curseforge",
         "flake-parts": "flake-parts",
         "home-manager": "home-manager",
         "mesa-tomate-driver": "mesa-tomate-driver",
