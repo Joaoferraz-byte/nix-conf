@@ -104,15 +104,11 @@
           pkgs = import inputs.nixpkgs {
             inherit system;
             config.allowUnfree = true;
-            overlays = [
-              (final: prev: {
-                curseforge = inputs.curseforge.packages.${system}.default;
-              })
-            ];
           };
         in
         {
           _module.args.pkgs = pkgs;
+          _module.args.curseforge = inputs.curseforge.packages.${system}.default;
           checks.niri-window-contract = pkgs.runCommand "livara-niri-window-contract" { } ''
             config=${./home/livara/niri.nix}
             grep -Fq 'prefer-no-csd' "$config"

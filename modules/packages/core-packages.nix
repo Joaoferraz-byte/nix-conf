@@ -1,4 +1,4 @@
-{ ... }: {
+{ ..., curseforge }: {
   flake.nixosModules.corePackages =
     { pkgs, ... }:
     let
@@ -49,7 +49,6 @@
         wezterm
         inotify-tools
         fastfetch
-
         curseforge
       ];
     };
