@@ -419,7 +419,6 @@ in
       easyeffects
     ]
     ++ lib.optionals studyPlannerEnabled [ studyPlanner ]
-    ++ [ inputs.biblio-ai.packages.${pkgs.stdenv.hostPlatform.system}.default ];
 
   # Native Xournal++ files are mutable; seed them once after HM links exist and
   # keep only the document-name preference aligned on later activations.

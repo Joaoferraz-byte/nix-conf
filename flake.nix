@@ -22,11 +22,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    biblio-ai = {
-      url = "github:joaoferraz4986-dot/biblio-ai";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     vim-conf = {
       url = "github:Joaoferraz-byte/vim-conf";
       inputs.nixpkgs.follows = "nixpkgs";
