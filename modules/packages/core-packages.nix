@@ -1,7 +1,11 @@
-{ curseforge, ... }: {
+{ inputs, ... }: {
   flake.nixosModules.corePackages =
     { pkgs, ... }:
     let
+      system = pkgs.stdenv.hostPlatform.system;
+      curseforge = pkgs.callPackage (inputs.curseforge + "/nix/package.nix") {
+        inherit (inputs.curseforge) appimage;
+      };
     in
     {
       nixpkgs.config.allowUnfree = true;
