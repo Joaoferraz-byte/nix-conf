@@ -144,8 +144,14 @@ let
   xournalppLocalConfig = "${config.xdg.configHome}/xournalpp";
   xournalppSettings = pkgs.writeText "xournalpp-settings.xml" (
     builtins.replaceStrings
-      [ "@XOURNALPP_CONFIG_HOME@" "tokyo-night.gpl" ]
-      [ "${config.xdg.configHome}/xournalpp" "livara.gpl" ]
+      [ "@XOURNALPP_CONFIG_HOME@" "tokyo-night.gpl"
+        "name=\"themeVariant\" value=\"useSystem\""
+        "name=\"backgroundColor\" value=\"4279900966\""
+        "backgroundTypeConfig=f1=#596575,af1=#111318&#10;backgroundColor=#111318" ]
+      [ "${config.xdg.configHome}/xournalpp" "livara.gpl"
+        "name=\"themeVariant\" value=\"forceDark\""
+        "name=\"backgroundColor\" value=\"4278190080\""
+        "backgroundTypeConfig=f1=#FFFFFF,af1=#808080&#10;backgroundColor=#000000" ]
       (builtins.readFile "${inputs.xournal-conf}/xournalpp/settings.xml")
   );
   xournalppToolbar = pkgs.writeText "xournalpp-toolbar.ini" (
