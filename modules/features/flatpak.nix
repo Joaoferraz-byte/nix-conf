@@ -39,6 +39,13 @@
             appId = "org.freesmlauncher.FreesmLauncher";
             origin = "freesmlauncher";
           }
+          { appId = "ai.storyteller.soundcraft"; origin = "flatpark"; }
+          { appId = "ai.storyteller.vectorcraft"; origin = "flatpark"; }
+          { appId = "ai.storyteller.photocraft"; origin = "flatpark"; }
+          { appId = "ai.storyteller.deckcraft"; origin = "flatpark"; }
+          { appId = "ai.storyteller.pdfcraft"; origin = "flatpark"; }
+          { appId = "ai.storyteller.designcraft"; origin = "flatpark"; }
+          { appId = "ai.storyteller.effectcraft"; origin = "flatpark"; }
         ];
 
         # Keep declarative installs convergent without deleting unrelated apps
