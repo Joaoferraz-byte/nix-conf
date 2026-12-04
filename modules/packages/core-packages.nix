@@ -6,6 +6,7 @@
       curseforge = pkgs.callPackage (inputs.curseforge + "/nix/package.nix") {
         inherit (inputs.curseforge) appimage;
       };
+      _9router = pkgs.callPackage ../../packages/9router/package.nix { };
     in
     {
       nixpkgs.config.allowUnfree = true;

@@ -1,0 +1,6 @@
+{
+  "enabledPlugins": {
+    "nixos-managing@nixos-management-skill": true,
+    "search1api@anthropic-plugin-directory": true
+  }
+}
