@@ -6,12 +6,12 @@ let
       {
         selector = "desc:BOE 0x07BB";
         scale = 1.25;
-        position = "position at x=0 y=0";
+        position = "position x=0 y=0";
       }
       {
         selector = "desc:Samsung Electric Company S24D332 0x59325956";
         scale = 1;
-        position = "position at x=1536 y=0";
+        position = "position x=1536 y=0";
       }
     ];
     # No explicit output is declared for myMachine. niri discovers connected
