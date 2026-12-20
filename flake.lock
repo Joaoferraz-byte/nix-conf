@@ -465,11 +465,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797772764,
-        "narHash": "sha256-xx0bGGUaF2qCZAgnGC9zFRe2GeibRPt4sxRpqvr/Z9o=",
+        "lastModified": 1797774851,
+        "narHash": "sha256-4cK/GuWl7shTlN0o+OBnnzz6HnafRtIW3LghF7fF/ZE=",
         "ref": "refs/heads/main",
-        "rev": "eed5f490fc1ae13509c785b3c640e16e2529cdb2",
-        "revCount": 52,
+        "rev": "039a1341d9351c5621f12bb67312c52706003222",
+        "revCount": 53,
         "type": "git",
         "url": "file:///home/livara/connected/shell-conf"
       },
