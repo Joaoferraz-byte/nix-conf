@@ -291,6 +291,7 @@ in
 
     // Exactly one shell instance, inheriting the Niri Wayland/D-Bus session.
     spawn-at-startup "${startAmbxst}/bin/livara-start-ambxst"
+    include optional=true "${config.xdg.configHome}/niri/gamemode.generated.kdl"
 
   '';
 }
