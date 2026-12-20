@@ -10,9 +10,6 @@
 let
   studyPlanner = inputs.study-planner.packages.${pkgs.stdenv.hostPlatform.system}.default;
   studyPlannerEnabled = desktopProfile.studyPlanner or false;
-  firefoxProfileUserChrome = ''
-    @import url("livara-firefox.css");
-  '';
   zenProfileName = "personal";
 
   amo = slug: "https://addons.mozilla.org/firefox/downloads/latest/${slug}/latest.xpi";
@@ -39,7 +36,9 @@ let
     "addon@darkreader.org" = mkExtension (amo "darkreader");
   };
   firefoxExtensionSettings = mozillaExtensionSettings // {
-    "ATBC@EasonWong" = mkExtension (amo "adaptive-tab-bar-colour");
+    "ATBC@EasonWong" = {
+      installation_mode = "blocked";
+    };
   };
   mozillaPolicies = {
     DisableAppUpdate = true;
@@ -143,21 +142,12 @@ let
   xournalppLocalConfig = "${config.xdg.configHome}/xournalpp";
   xournalppSettings = pkgs.writeText "xournalpp-settings.xml" (
     builtins.replaceStrings
-      [ "@XOURNALPP_CONFIG_HOME@" "tokyo-night.gpl"
-        "name=\"themeVariant\" value=\"useSystem\""
-        "name=\"backgroundColor\" value=\"4279900966\""
-        "backgroundTypeConfig=f1=#596575,af1=#111318&#10;backgroundColor=#111318" ]
-      [ "${config.xdg.configHome}/xournalpp" "livara.gpl"
-        "name=\"themeVariant\" value=\"forceDark\""
-        "name=\"backgroundColor\" value=\"4278190080\""
-        "backgroundTypeConfig=f1=#FFFFFF,af1=#808080&#10;backgroundColor=#000000" ]
+      [ "@XOURNALPP_CONFIG_HOME@" ]
+      [ "${config.xdg.configHome}/xournalpp" ]
       (builtins.readFile "${inputs.xournal-conf}/xournalpp/settings.xml")
   );
   xournalppToolbar = pkgs.writeText "xournalpp-toolbar.ini" (
-    builtins.replaceStrings
-      [ "toolbarTop1=PEN,ERASER,HIGHLIGHTER" ]
-      [ "toolbarTop1=HIGHLIGHTER,ERASER,PEN" ]
-      (builtins.readFile "${inputs.xournal-conf}/xournalpp/toolbar.ini")
+    builtins.readFile "${inputs.xournal-conf}/xournalpp/toolbar.ini"
   );
   xournalppPalette = "${inputs.xournal-conf}/xournalpp/palettes/livara.gpl";
 
@@ -368,10 +358,9 @@ in
       search = browserSearch;
       settings = {
         "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
-        # 2 means dark; never inherit a possibly-light desktop preference.
-        "layout.css.prefers-color-scheme.content-override" = 2;
-        "browser.theme.content-theme" = 2;
-        "browser.theme.toolbar-theme" = 2;
+        "layout.css.prefers-color-scheme.content-override" = 0;
+        "browser.theme.content-theme" = 0;
+        "browser.theme.toolbar-theme" = 0;
         "svg.context-properties.content.enabled" = true;
         # Remove shortcuts from the new-tab page.
         "browser.newtabpage.activity-stream.feeds.topsites" = false;

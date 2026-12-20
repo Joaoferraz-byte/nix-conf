@@ -31,13 +31,12 @@
         ]
       },
       "locked": {
-        "lastModified": 1797775262,
-        "narHash": "sha256-O+Dt3Bgxi6CMM7KSbdaWaVlJ+op5AngQT0eHI3Edc3Q=",
-        "ref": "refs/heads/main",
-        "rev": "f0b9a37eb04181fedc351081d025f2f47b3ea804",
-        "revCount": 45,
-        "type": "git",
-        "url": "file:///home/livara/connected/ambxst-conf"
+        "lastModified": 1797803162,
+        "narHash": "sha256-zqXk8BWQAoIpstk4u2Qw5JKJk+91VqkdRUGG/jD52CQ=",
+        "owner": "Joaoferraz-byte",
+        "repo": "ambxst-conf",
+        "rev": "61348d1f9443103b69d2caa6037c916c2ec3a177",
+        "type": "github"
       },
       "original": {
         "owner": "Joaoferraz-byte",
@@ -465,13 +464,12 @@
         ]
       },
       "locked": {
-        "lastModified": 1797777767,
-        "narHash": "sha256-yLeNO1mVWBOdZPT/57SPxYVlwwac5d3vEMcvi9gf264=",
-        "ref": "refs/heads/main",
-        "rev": "e3a13c4f281dadfa0ee31846b744ed3d06cbfe74",
-        "revCount": 55,
-        "type": "git",
-        "url": "file:///home/livara/connected/shell-conf"
+        "lastModified": 1797803160,
+        "narHash": "sha256-LahvPZM163oSjk1X0DGR5SEuOAJjPepLPZ7stH4URVY=",
+        "owner": "Joaoferraz-byte",
+        "repo": "shell-conf",
+        "rev": "c35a41570c8c4265d0083857a55cd7419de21b14",
+        "type": "github"
       },
       "original": {
         "owner": "Joaoferraz-byte",
@@ -653,13 +651,12 @@
     "xournal-conf": {
       "flake": false,
       "locked": {
-        "lastModified": 1797777767,
-        "narHash": "sha256-BnXqhxyoMzl3b/gyerJ5GMeaUo1jq6RhSykGF7XNkuQ=",
-        "ref": "refs/heads/main",
-        "rev": "cb9d8881d405db0143eb311ad3d341ba5a81fff7",
-        "revCount": 25,
-        "type": "git",
-        "url": "file:///home/livara/connected/xournal-conf"
+        "lastModified": 1797803158,
+        "narHash": "sha256-tJMX+WwgeECPe1If5CObqk+kadp2AVZxZduAqiaSKv8=",
+        "owner": "Joaoferraz-byte",
+        "repo": "xournal-conf",
+        "rev": "ef44f9ae4452ae51ef1413b1cd05d766d6b4d227",
+        "type": "github"
       },
       "original": {
         "owner": "Joaoferraz-byte",
