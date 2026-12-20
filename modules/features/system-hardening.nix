@@ -13,7 +13,7 @@
     security.protectKernelImage = true;
 
     boot.kernel.sysctl = {
-      "kernel.yama.ptrace_scope" = 2; # ptrace restrict (desktop)
+      "kernel.yama.ptrace_scope" = 1;
 
       "kernel.unprivileged_bpf_disabled" = 1; # block unprivileged BPF
 
