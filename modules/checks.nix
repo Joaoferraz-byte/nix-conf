@@ -31,7 +31,6 @@
       my_machine=${./hosts/my-machine/configuration.nix}
       themes=${../home/livara/themes.nix}
       stylix=${../home/livara/stylix.nix}
-      audiorelay=${./features/audiorelay.nix}
       home_module=${../home/livara/home.nix}
       xournal_sync=${../scripts/sync-xournalpp-config.sh}
       applications=${../home/livara/applications.nix}
@@ -46,7 +45,6 @@
       ! grep -Fq 'open,openat' "$hardening"
       ! grep -Fq '"livara"' "$hardening" || exit 1
       ! grep -Fq 'NOPASSWD' "$hardening" || exit 1
-      grep -Fq 'default = false;' "$audiorelay"
       grep -Fq '$DRY_RUN_CMD mkdir -p' "$home_module"
       grep -Fq 'xdg.configFile."xournalpp/.livara-managed"' "$applications"
       grep -Fq 'entryAfter [ "linkGeneration" ]' "$applications"

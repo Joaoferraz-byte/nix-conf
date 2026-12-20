@@ -10,9 +10,8 @@
 let
   studyPlanner = inputs.study-planner.packages.${pkgs.stdenv.hostPlatform.system}.default;
   studyPlannerEnabled = desktopProfile.studyPlanner or false;
-  livaraFirefoxCss = "${config.xdg.stateHome}/livara/theme/browser/firefox.css";
   firefoxProfileUserChrome = ''
-    @import url("file://${livaraFirefoxCss}");
+    @import url("livara-firefox.css");
   '';
   zenProfileName = "personal";
 

@@ -28,10 +28,6 @@
             origin = "flathub";
           }
           {
-            appId = "net.audiorelay.AudioRelay";
-            origin = "flathub";
-          }
-          {
             appId = "ai.storyteller.wordcraft";
             origin = "flatpark";
           }

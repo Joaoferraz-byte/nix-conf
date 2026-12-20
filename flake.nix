@@ -47,11 +47,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    curseforge = {
-      url = "github:spitfire05/curseforge-appimage-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     home-manager = {
       url = "github:nix-community/home-manager/master";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -67,7 +62,6 @@
         ./modules/checks.nix
         ./modules/dev-shells.nix
         ./modules/features/appimage.nix
-        ./modules/features/audiorelay.nix
         ./modules/features/desktop-portals.nix
         ./modules/features/development.nix
         ./modules/features/embedded.nix

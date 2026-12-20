@@ -135,26 +135,6 @@
         "type": "github"
       }
     },
-    "curseforge": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1795546744,
-        "narHash": "sha256-xghVpAw67nJclm1V63Jz7Hpk18mzifa9H9Rj/u4uFEY=",
-        "owner": "spitfire05",
-        "repo": "curseforge-appimage-nix",
-        "rev": "9781a194a9c18e63be8b8a86a92a277e98ff50f7",
-        "type": "github"
-      },
-      "original": {
-        "owner": "spitfire05",
-        "repo": "curseforge-appimage-nix",
-        "type": "github"
-      }
-    },
     "firefox-gnome-theme": {
       "flake": false,
       "locked": {
@@ -460,7 +440,6 @@
     "root": {
       "inputs": {
         "ambxst-conf": "ambxst-conf",
-        "curseforge": "curseforge",
         "flake-parts": "flake-parts",
         "home-manager": "home-manager",
         "mesa-tomate-driver": "mesa-tomate-driver",
@@ -486,12 +465,13 @@
         ]
       },
       "locked": {
-        "lastModified": 1795787280,
-        "narHash": "sha256-wn31GPktNt+Tg2fB3GsvIxXuPcbWZIIxvQb33Rw7GaQ=",
-        "owner": "Joaoferraz-byte",
-        "repo": "shell-conf",
-        "rev": "1d974d0edeff98c21c208fcd7d7e4365d9989e14",
-        "type": "github"
+        "lastModified": 1797772764,
+        "narHash": "sha256-xx0bGGUaF2qCZAgnGC9zFRe2GeibRPt4sxRpqvr/Z9o=",
+        "ref": "refs/heads/main",
+        "rev": "eed5f490fc1ae13509c785b3c640e16e2529cdb2",
+        "revCount": 52,
+        "type": "git",
+        "url": "file:///home/livara/connected/shell-conf"
       },
       "original": {
         "owner": "Joaoferraz-byte",

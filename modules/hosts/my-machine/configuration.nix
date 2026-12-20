@@ -7,7 +7,6 @@
       self.nixosModules.greeter
       self.nixosModules.desktop-portals
       self.nixosModules.flatpak
-      self.nixosModules.audiorelay
       self.nixosModules.keyd
       self.nixosModules.system-hardening
     ];

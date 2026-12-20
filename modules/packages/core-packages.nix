@@ -2,10 +2,6 @@
   flake.nixosModules.corePackages =
     { pkgs, ... }:
     let
-      system = pkgs.stdenv.hostPlatform.system;
-      curseforge = pkgs.callPackage (inputs.curseforge + "/nix/package.nix") {
-        inherit (inputs.curseforge) appimage;
-      };
       _9router = pkgs.callPackage ../../packages/9router/package.nix { };
     in
     {
@@ -37,7 +33,6 @@
         foliate
         telegram-desktop
         localsend
-        kdePackages.kdenlive
 
         hydralauncher
         heroic
@@ -61,7 +56,6 @@
         wezterm
         inotify-tools
         fastfetch
-        curseforge
       ];
     };
 }
