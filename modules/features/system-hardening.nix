@@ -99,12 +99,5 @@
       algorithm = "zstd";
     };
 
-    systemd.services.systemd-resolved.serviceConfig = {
-      PrivateDevices = "yes";
-      ProtectHome = "yes";
-      ProtectSystem = "full";
-      NoNewPrivileges = "yes";
-    };
-
   };
 }

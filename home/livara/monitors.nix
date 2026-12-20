@@ -4,7 +4,7 @@ let
   monitorRules = {
     latitude = [
       {
-        selector = "desc:Samsung Electric Company S24D332 0x59325956";
+        selector = "HDMI-A-1";
         scale = 1;
         position = "position x=0 y=0";
       }

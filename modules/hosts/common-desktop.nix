@@ -100,6 +100,11 @@
         environment.systemPackages = [ pkgs.networkmanager gparted ];
         environment.etc."systemd/system-sleep/livara-networkmanager-wifi".source = wifiResumeHook;
 
+        systemd.services."home-manager-${cfg.userName}".serviceConfig.Environment = [
+          "GVFS_DISABLE_FUSE=1"
+          "GIO_USE_VFS=local"
+        ];
+
         # The local Nautilus patch adds the session-owned bookmark icon map.
         nixpkgs.overlays = [
           (final: prev: {
