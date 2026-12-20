@@ -464,11 +464,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797803160,
-        "narHash": "sha256-LahvPZM163oSjk1X0DGR5SEuOAJjPepLPZ7stH4URVY=",
+        "lastModified": 1797804370,
+        "narHash": "sha256-IOy/1fGNI6DPSm0tYCnJyafgv1zmM4d6vV40IP2ZKjY=",
         "owner": "Joaoferraz-byte",
         "repo": "shell-conf",
-        "rev": "c35a41570c8c4265d0083857a55cd7419de21b14",
+        "rev": "edc3e72b0a69480b51e2f01d30df65b2b562a1b7",
         "type": "github"
       },
       "original": {
