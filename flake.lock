@@ -464,11 +464,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797804370,
-        "narHash": "sha256-IOy/1fGNI6DPSm0tYCnJyafgv1zmM4d6vV40IP2ZKjY=",
+        "lastModified": 1797809823,
+        "narHash": "sha256-Bo6cqdV1CNOuRfVizAND900PTNmXWwRyZNwl4QfxJhs=",
         "owner": "Joaoferraz-byte",
         "repo": "shell-conf",
-        "rev": "edc3e72b0a69480b51e2f01d30df65b2b562a1b7",
+        "rev": "bd6201f142bccdbcb411d055f4ee836fa60a7a23",
         "type": "github"
       },
       "original": {
@@ -651,11 +651,11 @@
     "xournal-conf": {
       "flake": false,
       "locked": {
-        "lastModified": 1797803158,
-        "narHash": "sha256-tJMX+WwgeECPe1If5CObqk+kadp2AVZxZduAqiaSKv8=",
+        "lastModified": 1797809819,
+        "narHash": "sha256-GrKi3udQGJIkXOMcQTAzaDxsK49vg54b5GSpYlZmhLY=",
         "owner": "Joaoferraz-byte",
         "repo": "xournal-conf",
-        "rev": "ef44f9ae4452ae51ef1413b1cd05d766d6b4d227",
+        "rev": "a2d265ba2a46cb3f5c7f4d5bf72c3d7cf20eac14",
         "type": "github"
       },
       "original": {
