@@ -50,7 +50,6 @@
       grep -Fq 'entryAfter [ "linkGeneration" ]' "$applications"
       grep -Fq 'required_files=(settings.xml toolbar.ini)' "$xournal_sync"
       grep -Fq 'optional_files=(palettes/livara.gpl default_template.tex)' "$xournal_sync"
-      grep -Fq 'userChrome = firefoxProfileUserChrome;' "$applications"
       grep -Fq '"org.gtk.WidgetFactory4"' "$applications"
       grep -Fq '"org.gtk.PrintEditor4"' "$applications"
       grep -Fq '"org.gtk.Shaper"' "$applications"

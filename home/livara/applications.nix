@@ -340,7 +340,6 @@ in
         pinsForce = true;
         pinsForceAction = "demote";
         search = browserSearch;
-        userChrome = firefoxProfileUserChrome;
         settings = zenProfileSettings;
       };
     };
@@ -383,7 +382,6 @@ in
         "browser.newtabpage.activity-stream.system.showSponsored" = false;
         "browser.newtabpage.activity-stream.showSponsored" = false;
       };
-      userChrome = firefoxProfileUserChrome;
     };
   };
 

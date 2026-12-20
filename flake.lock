@@ -465,11 +465,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797777192,
-        "narHash": "sha256-2JJg4AHVTBsZhXfMgKuF/H6y5/ennMv/ptjrhAujilk=",
+        "lastModified": 1797777767,
+        "narHash": "sha256-yLeNO1mVWBOdZPT/57SPxYVlwwac5d3vEMcvi9gf264=",
         "ref": "refs/heads/main",
-        "rev": "000a278f82c5444c23773d4ba7a116e9ce2ec52b",
-        "revCount": 54,
+        "rev": "e3a13c4f281dadfa0ee31846b744ed3d06cbfe74",
+        "revCount": 55,
         "type": "git",
         "url": "file:///home/livara/connected/shell-conf"
       },
@@ -653,11 +653,11 @@
     "xournal-conf": {
       "flake": false,
       "locked": {
-        "lastModified": 1797777192,
-        "narHash": "sha256-YXZNSaY88ltF6uQhGk3I8X6htH03IADANyr1HJgKdo8=",
+        "lastModified": 1797777767,
+        "narHash": "sha256-BnXqhxyoMzl3b/gyerJ5GMeaUo1jq6RhSykGF7XNkuQ=",
         "ref": "refs/heads/main",
-        "rev": "20fb50f86c129e77db129ec3a595b58f52aeb2a8",
-        "revCount": 24,
+        "rev": "cb9d8881d405db0143eb311ad3d341ba5a81fff7",
+        "revCount": 25,
         "type": "git",
         "url": "file:///home/livara/connected/xournal-conf"
       },
