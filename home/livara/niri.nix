@@ -181,6 +181,7 @@ in
 
     binds {
       Mod+Space repeat=false { spawn "ambxst" "run" "launcher"; }
+      Mod+V repeat=false { spawn "ambxst" "run" "clipboard"; }
       Mod+Return repeat=false { spawn "wezterm" "start" "--always-new-process" "--cwd" "${home}"; }
       Mod+W repeat=false { spawn "${home}/.local/share/livara/scripts/open-zen.sh"; }
       Mod+E repeat=false { spawn "nautilus" "--new-window"; }

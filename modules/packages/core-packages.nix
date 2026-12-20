@@ -11,6 +11,10 @@
     {
       nixpkgs.config.allowUnfree = true;
 
+      # Antigravity downloads its native `agy` backend outside the Nix store.
+      # nix-ld provides the loader expected by that generic Linux binary.
+      programs.nix-ld.enable = true;
+
       environment.systemPackages = with pkgs; [
         git
         gh
@@ -21,6 +25,9 @@
         claude-code
         _9router
         mcp-nixos
+        antigravity-cli
+        antigravity-ide
+        obsidian
 
         bitwarden-desktop
         bitwarden-cli

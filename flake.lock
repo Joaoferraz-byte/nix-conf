@@ -2,25 +2,23 @@
   "nodes": {
     "ambxst": {
       "inputs": {
-        "axctl": [
-          "axctl"
-        ],
+        "axctl": "axctl",
         "nixpkgs": [
           "ambxst-conf",
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1794980060,
-        "narHash": "sha256-+Nc26f1j66BvYO5S1Ovio7WTtQ2RF5L3LljgBnoFt4Q=",
+        "lastModified": 1796400206,
+        "narHash": "sha256-ZTEYLGx+FMdFd9J7j+533i6BvluMH62d5UE2Duz/EOU=",
         "owner": "Axenide",
         "repo": "Ambxst",
-        "rev": "5db90ba000713b5cb991a2abce1b766ab47fbd2b",
+        "rev": "bbef2ed289b60f5730f3c3e04d6c72a610efae69",
         "type": "github"
       },
       "original": {
         "owner": "Axenide",
-        "ref": "1.4.1",
+        "ref": "1.4.2",
         "repo": "Ambxst",
         "type": "github"
       }
@@ -33,12 +31,13 @@
         ]
       },
       "locked": {
-        "lastModified": 1795787277,
-        "narHash": "sha256-t5qNqHVKYkoAoi7UuNeN83L5L9y+6oS79YEgrBDAbe4=",
-        "owner": "Joaoferraz-byte",
-        "repo": "ambxst-conf",
-        "rev": "64ef4343c1badd5fdf06b2ed4a793acdd1867935",
-        "type": "github"
+        "lastModified": 1797743122,
+        "narHash": "sha256-HDvhcUkfyDYEggiYebrSxOCOm39wFn9Jgx2uyqXIDeU=",
+        "ref": "refs/heads/main",
+        "rev": "116a8791c80c682efc5d8033dd16d983c2648cb4",
+        "revCount": 44,
+        "type": "git",
+        "url": "file:///home/livara/connected/ambxst-conf"
       },
       "original": {
         "owner": "Joaoferraz-byte",
@@ -48,37 +47,23 @@
     },
     "axctl": {
       "inputs": {
-        "axctl-src": [
-          "axctl-src"
-        ],
         "nixpkgs": [
+          "ambxst-conf",
+          "ambxst",
           "nixpkgs"
         ]
       },
       "locked": {
-        "path": "./packages/axctl",
-        "type": "path"
-      },
-      "original": {
-        "path": "./packages/axctl",
-        "type": "path"
-      },
-      "parent": []
-    },
-    "axctl-src": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1794979831,
-        "narHash": "sha256-56mwHefLlxK+j/+JByiXZ4bjX1xiwoRAUv0eJ259j4c=",
+        "lastModified": 1795274740,
+        "narHash": "sha256-Mb0wDmxPKg9MwnlMk6QR2+XMUrIthtyhZhTAPZ/y/FE=",
         "owner": "Axenide",
         "repo": "axctl",
-        "rev": "982538d5f2257adeaf17880b7a7309c057f868e7",
+        "rev": "cdf8205d53ce020be23531a0d3a13b9a9bbd693a",
         "type": "github"
       },
       "original": {
         "owner": "Axenide",
         "repo": "axctl",
-        "rev": "982538d5f2257adeaf17880b7a7309c057f868e7",
         "type": "github"
       }
     },
@@ -475,8 +460,6 @@
     "root": {
       "inputs": {
         "ambxst-conf": "ambxst-conf",
-        "axctl": "axctl",
-        "axctl-src": "axctl-src",
         "curseforge": "curseforge",
         "flake-parts": "flake-parts",
         "home-manager": "home-manager",

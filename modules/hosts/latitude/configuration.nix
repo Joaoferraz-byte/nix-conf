@@ -53,49 +53,35 @@
       LC_TELEPHONE = "en_US.UTF-8";
       LC_TIME = "en_US.UTF-8";
     };
-    services.tlp = {
-      enable = true;
-      settings = {
-        # Intel P-State supports powersave in both active and passive modes;
-        # the EPP value below keeps AC operation balanced without forcing the
-        # performance governor.
-        CPU_SCALING_GOVERNOR_ON_AC = "powersave";
-        CPU_SCALING_GOVERNOR_ON_BAT = "powersave";
-        CPU_ENERGY_PERF_POLICY_ON_AC = "balance_performance";
-        CPU_ENERGY_PERF_POLICY_ON_BAT = "balance_power";
-        CPU_MIN_PERF_ON_AC = 0;
-        CPU_MAX_PERF_ON_AC = 100;
-        CPU_MIN_PERF_ON_BAT = 0;
-        CPU_MAX_PERF_ON_BAT = 60;
-        # TLP 1.10: keep the system profile deterministic.
-        TLP_AUTO_SWITCH = 0;
-        # Keep TLP from re-enabling adapter power saving on either power
-        # source. This targets link instability, not rfkill/radio state.
-        WIFI_PWR_ON_AC = "off";
-        WIFI_PWR_ON_BAT = "off";
-        TLP_PROFILE_DEFAULT = "BAL";
-      };
-    };
+    services.tlp.enable = false;
     services.thermald.enable = true;
 
-    # UPower provides laptop battery state; this is intentionally laptop-only.
     services.upower.enable = true;
 
-    # Keep TLP as the single power-management owner on this laptop.
-    services.power-profiles-daemon.enable = lib.mkForce false;
+    services.power-profiles-daemon.enable = true;
 
-    # GameMode is an on-demand client/daemon integration. On the Latitude, TLP remains the sole
-    # power-management owner; GameMode switches the CPU governor to
-    # `performance` directly via sysfs/cpupower (desiredgov) when a game
-    # requests it, and TLP restores `powersave` once the request is
-    # released. This does NOT enable power-profiles-daemon (kept disabled
-    # above) and does not conflict with TLP's profile policy.
+    # GameMode: quando um jogo é lançado via gamemoderun, libera máximo de
+    # recursos (performance governor, boost de CPU/GPU). Quando nenhum jogo
+    # está ativo, o TLP segue gerenciando com economia máxima (powersave em
+    # bateria, balance_performance na AC). Isso não conflita com o TLP porque
+    # o GameMode apenas sobrescreve temporariamente enquanto o jogo roda.
     programs.gamemode = {
       enable = true;
       enableRenice = false;
       settings.general = {
         desiredgov = "performance";
         inhibit_screensaver = 1;
+      };
+      settings.cpu = {
+        governor = "performance";
+        min_freq = "0";
+        max_freq = "0";
+        boost = "1";
+      };
+      settings.gpu = {
+        amd = "1";
+        nvidia = "1";
+        intel = "1";
       };
     };
 
