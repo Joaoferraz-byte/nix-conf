@@ -656,12 +656,13 @@
         "nixvim": "nixvim"
       },
       "locked": {
-        "lastModified": 1795787283,
-        "narHash": "sha256-Z0DUHU0wA+N4fkviSDgEKaidEatnwFYWfLtuy0+MiX0=",
-        "owner": "Joaoferraz-byte",
-        "repo": "vim-conf",
-        "rev": "dadb0575a8000146718700fa40aaa0d70375ea6a",
-        "type": "github"
+        "lastModified": 1797771441,
+        "narHash": "sha256-/x7rhSnNuK3Gbykaxy7kOo2+nIKgoDj7rwVx+QCi1mk=",
+        "ref": "refs/heads/main",
+        "rev": "b7d42e99472ddbe7260b1e494b92d6736408cc05",
+        "revCount": 162,
+        "type": "git",
+        "url": "file:///home/livara/connected/vim-conf"
       },
       "original": {
         "owner": "Joaoferraz-byte",
