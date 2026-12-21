@@ -56,6 +56,8 @@
         wezterm
         inotify-tools
         fastfetch
+        rclone
+        fuse3
       ];
     };
 }

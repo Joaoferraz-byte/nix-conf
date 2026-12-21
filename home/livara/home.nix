@@ -83,8 +83,38 @@ in
     $DRY_RUN_CMD mkdir -p "${booksDirectory}" "${gamesDirectory}" \
       "${musicsDirectory}" "${templatesDirectory}" \
       "${config.home.homeDirectory}/Fire" \
-      "${config.home.homeDirectory}/Projects"
+      "${config.home.homeDirectory}/Projects" \
+      "${config.home.homeDirectory}/GoogleDrive"
   '';
+
+  systemd.user.services.rclone-gdrive = {
+    Unit = {
+      Description = "Montagem do Google Drive via rclone";
+      After = [ "network-online.target" ];
+      Wants = [ "network-online.target" ];
+      ConditionPathExists = "%h/.config/rclone/rclone.conf";
+    };
+    Service = {
+      Type = "notify";
+      ExecCondition = "${pkgs.gnugrep}/bin/grep -q '^\\[gdrive\\]' %h/.config/rclone/rclone.conf";
+      ExecStartPre = "${pkgs.coreutils}/bin/mkdir -p %h/GoogleDrive";
+      ExecStart = ''
+        ${pkgs.rclone}/bin/rclone mount gdrive: %h/GoogleDrive \
+          --vfs-cache-mode writes \
+          --vfs-cache-max-age 24h \
+          --vfs-read-chunk-size 128M \
+          --vfs-read-chunk-size-limit off \
+          --log-level INFO
+      '';
+      ExecStop = "/run/wrappers/bin/fusermount3 -u %h/GoogleDrive";
+      Restart = "on-failure";
+      RestartSec = "10s";
+      Environment = [ "PATH=/run/wrappers/bin:$PATH" ];
+    };
+    Install = {
+      WantedBy = [ "default.target" ];
+    };
+  };
 
   home.packages = [ initBooks ];
 
