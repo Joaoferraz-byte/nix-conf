@@ -4,26 +4,26 @@ This directory contains the evaluated NixOS and flake-parts modules for the repo
 
 | Path | Responsibility |
 |---|---|
-| `features/` | Reusable system capabilities such as Niri, portals, audio, drivers, hardening, Flatpak, containers, virtualization and development tools. |
-| `packages/` | Shared package sets and compatibility definitions. |
-| `hosts/` | Machine composition roots, hardware declarations, locale, identity and host-specific policy. |
-| `parts.nix` | flake-parts definitions for public module exports and shared flake metadata. |
+| `flake/` | flake-parts definitions, checks and devShells. |
+| `nixos/` | Reusable NixOS modules grouped by domain (`core/`, `desktop/`, `development/`, `hardware/`, `security/`, `virtualization/`). |
+| `../hosts/` | Machine composition roots (`latitude`, `my-machine`, `common/desktop.nix`), hardware declarations, locale and identity. |
+| `../pkgs/` | Custom packages, SDDM theme (`clockwork-sddm-theme`) and local patches. |
 
 The root `flake.nix` imports the evaluated module surface explicitly. A reusable feature must expose a stable `flake.nixosModules.<name>` or `flake.homeModules.<name>` contract at the layer where its options are evaluated.
 
 ## Shared desktop profile
 
-`hosts/common-desktop.nix` is a composition module. It imports Home Manager, the Niri system module, the Ambxst shell integration, Stylix and NixVim. The `home/livara/` profile is split by ownership:
+`hosts/common/desktop.nix` is a composition module. It imports Home Manager, the Niri system module, the Ambxst shell integration, Stylix and NixVim. The `home/livara/` profile is split by ownership (`apps/`, `desktop/`, `services/`):
 
 | File | Owner |
 |---|---|
-| `home.nix` | Thin profile entrypoint, identity, imports and stable user preferences. |
-| `niri.nix` | Niri input, navigation, workspace actions, compositor policy and Ambxst lifecycle. |
-| `monitors.nix` | Host-specific output rules; `myMachine` intentionally uses runtime monitor discovery. |
-| `session.nix` | Session directories and user-session boundaries; shell idle/lock policy belongs to Ambxst. |
-| `themes.nix` | Stylix cursor boundary, Kora icon policy and stable desktop appearance. |
-| `applications.nix` | Applications, XDG associations, NixVim, browser profile contracts and Xournal++ activation. |
-| `sync.nix` | Independent Vault synchronization service and timer; wallpapers remain local Ambxst data. |
+| `default.nix` | Thin profile entrypoint, identity, imports and stable user preferences. |
+| `desktop/niri.nix` | Niri input, navigation, workspace actions, compositor policy and Ambxst lifecycle. |
+| `desktop/monitors.nix` | Host-specific output rules; `myMachine` intentionally uses runtime monitor discovery. |
+| `desktop/session.nix` | Session directories and user-session boundaries; shell idle/lock policy belongs to Ambxst. |
+| `desktop/themes.nix` | Stylix cursor boundary, Kora icon policy and stable desktop appearance. |
+| `apps/applications.nix` | Applications, XDG associations, NixVim, browser profile contracts and Xournal++ activation. |
+| `services/sync.nix` | Independent Vault synchronization service and timer; wallpapers remain local Ambxst data. |
 
 ## Ambxst and visual API
 
@@ -43,7 +43,7 @@ Ambxst owns its pinned upstream runtime and capture UI; `shell-conf` contributes
 
 ## Input and rebuild boundaries
 
-The XKB of Niri, system locale, console keymap and keyd are separate layers. Niri applies one global XKB layout to every keyboard; `features/keyd.nix` owns additional shortcuts/punctuation for the external Aitek Delta TM6101. Niri owns compositor navigation and Ambxst lifecycle. The modules must not redefine the same physical key in unrelated layers without an explicit host condition.
+The XKB of Niri, system locale, console keymap and keyd are separate layers. Niri applies one global XKB layout to every keyboard; `nixos/hardware/keyd.nix` owns additional shortcuts/punctuation for the external Aitek Delta TM6101. Niri owns compositor navigation and Ambxst lifecycle. The modules must not redefine the same physical key in unrelated layers without an explicit host condition.
 
 `install.sh` owns the normal workflow. It refuses to run as root, checks Git permissions and conflict state, validates or reuses hardware, and invokes `nixos-rebuild` with the locked flake. The low-cost flake, module-parse and Niri validation gates are documented operator checks and are not silently executed by the installer. The hardware generator supports ext4 and Btrfs without formatting, repartitioning, guessing devices or changing ACPI parameters.
 
@@ -54,9 +54,9 @@ The minimum gate for a feature or host change is:
 ```bash
 git diff --check
 find scripts -maxdepth 1 -type f -name '*.sh' -print0 | xargs -0 -n1 bash -n
-nix-instantiate --parse home/livara/home.nix
-nix-instantiate --parse home/livara/niri.nix
-nix-instantiate --parse modules/hosts/common-desktop.nix
+nix-instantiate --parse home/livara/default.nix
+nix-instantiate --parse home/livara/desktop/niri.nix
+nix-instantiate --parse hosts/common/desktop.nix
 nix build .#checks.x86_64-linux.niri-window-contract
 ```
 

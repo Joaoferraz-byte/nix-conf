@@ -3,7 +3,7 @@
     let
       clockworkTheme = pkgs.stdenv.mkDerivation {
         name = "clockwork-sddm-theme";
-        src = ../../themes/clockwork;
+        src = ../../../pkgs/clockwork-sddm-theme;
         installPhase = ''
           mkdir -p $out/share/sddm/themes/clockwork
           cp -aR $src/* $out/share/sddm/themes/clockwork/

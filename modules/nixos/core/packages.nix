@@ -2,7 +2,7 @@
   flake.nixosModules.corePackages =
     { pkgs, ... }:
     let
-      _9router = pkgs.callPackage ../../packages/9router/package.nix { };
+      _9router = pkgs.callPackage ../../../pkgs/9router/package.nix { };
     in
     {
       nixpkgs.config.allowUnfree = true;

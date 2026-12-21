@@ -110,7 +110,7 @@
         nixpkgs.overlays = [
           (final: prev: {
             nautilus = prev.nautilus.overrideAttrs (old: {
-              patches = (old.patches or []) ++ [ ../packages/nautilus-bookmark-icons.patch ];
+              patches = (old.patches or []) ++ [ ../../pkgs/patches/nautilus-bookmark-icons.patch ];
             });
           })
         ];
@@ -158,7 +158,7 @@
             inputs.shell-conf.homeModules.default
             inputs.nixvim.homeModules.nixvim
           ];
-          users.${cfg.userName} = import ../../home/livara/home.nix;
+          users.${cfg.userName} = import ../../home/livara;
         };
       };
     };

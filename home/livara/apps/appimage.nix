@@ -63,7 +63,7 @@ in
   };
 
   xdg.dataFile."icons/hicolor/scalable/apps/firejail-appimage.svg".source =
-    ./assets/firejail-appimage.svg;
+    ../assets/firejail-appimage.svg;
 
   xdg.mimeApps.defaultApplications = {
     "application/vnd.appimage" = [ "firejail-appimage.desktop" ];

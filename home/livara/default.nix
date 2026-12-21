@@ -38,14 +38,14 @@ in
 {
   imports = [
     inputs.zen-browser.homeModules.beta
-    ./appimage.nix
-    ./applications.nix
-    ./session.nix
-    ./niri.nix
-    (import ./monitors.nix { monitorProfile = desktopProfile.monitorProfile or "myMachine"; })
-    ./stylix.nix
-    ./themes.nix
-    ./sync.nix
+    ./apps/appimage.nix
+    ./apps/applications.nix
+    ./desktop/session.nix
+    ./desktop/niri.nix
+    (import ./desktop/monitors.nix { monitorProfile = desktopProfile.monitorProfile or "myMachine"; })
+    ./desktop/stylix.nix
+    ./desktop/themes.nix
+    ./services/sync.nix
   ];
 
   home.username = userName;

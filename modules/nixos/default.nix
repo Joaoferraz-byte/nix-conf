@@ -1,0 +1,19 @@
+{
+  imports = [
+    ./core/packages.nix
+    ./desktop/appimage.nix
+    ./desktop/desktop-portals.nix
+    ./desktop/flatpak.nix
+    ./desktop/greeter.nix
+    ./desktop/niri.nix
+    ./development
+    ./development/embedded.nix
+    ./development/languages
+    ./hardware/keyd.nix
+    ./hardware/nvidia.nix
+    ./security/firejail.nix
+    ./security/system-hardening.nix
+    ./virtualization/containers.nix
+    ./virtualization/virtualization.nix
+  ];
+}

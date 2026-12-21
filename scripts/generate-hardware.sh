@@ -45,7 +45,7 @@ Hosts:
 
 Options:
   --host NAME          Host whose tracked hardware file will be generated.
-  --repo PATH          Repository containing modules/hosts.
+  --repo PATH          Repository containing hosts.
   --target-root PATH  Mounted installed root. If omitted, detect it.
   --esp DEVICE         Existing EFI System Partition. If omitted, detect it.
   --source PATH        Explicit hardware-configuration.nix source.
@@ -143,7 +143,7 @@ fi
 command -v sudo >/dev/null 2>&1 || fail "sudo is required when an existing ESP must be mounted."
 
 REPO_ROOT="$(realpath -e "$REPO_ROOT")" || fail "Repository path does not exist: $REPO_ROOT"
-HOST_DIR="${REPO_ROOT}/modules/hosts/${HOST_SLUG}"
+HOST_DIR="${REPO_ROOT}/hosts/${HOST_SLUG}"
 ENTRYPOINT_FILE="${HOST_DIR}/hardware.nix"
 HARDWARE_FILE="${HOST_DIR}/hardware-configuration.nix"
 BACKUP_ROOT="${NIX_CONF_HARDWARE_BACKUP_DIR:-${XDG_STATE_HOME:-${HOME:-/tmp}/.local/state}/nix-conf/hardware-backups/${HOST_SLUG}}"

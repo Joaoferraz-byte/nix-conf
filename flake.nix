@@ -58,27 +58,10 @@
     inputs.flake-parts.lib.mkFlake { inherit inputs; } {
       imports = [
         inputs.home-manager.flakeModules.home-manager
-        ./modules/parts.nix
-        ./modules/checks.nix
-        ./modules/dev-shells.nix
-        ./modules/features/appimage.nix
-        ./modules/features/desktop-portals.nix
-        ./modules/features/development.nix
-        ./modules/features/embedded.nix
-        ./modules/features/languages
-        ./modules/features/firejail.nix
-        ./modules/features/flatpak.nix
-        ./modules/features/greeter.nix
-        ./modules/features/niri.nix
-        ./modules/features/keyd.nix
-        ./modules/features/nvidia.nix
-        ./modules/features/system-hardening.nix
-        ./modules/features/containers.nix
-        ./modules/features/virtualization.nix
-        ./modules/packages/core-packages.nix
-        ./modules/hosts/common-desktop.nix
-        ./modules/hosts/my-machine
-        ./modules/hosts/latitude
+        ./modules/flake
+        ./modules/nixos
+        ./pkgs
+        ./hosts
       ];
 
       perSystem =

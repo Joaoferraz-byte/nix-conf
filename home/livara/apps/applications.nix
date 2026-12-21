@@ -603,7 +603,7 @@ in
   };
 
   xdg.dataFile."icons/hicolor/scalable/apps/livara-study-planner.svg".source =
-    ./assets/livara-launcher-logo.svg;
+    ../assets/livara-launcher-logo.svg;
 
   xdg.mimeApps = {
     enable = true;

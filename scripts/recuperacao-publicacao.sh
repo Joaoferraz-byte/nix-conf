@@ -15,7 +15,7 @@
 #      xournal-conf, biblio-ai, livara-study-planner,
 #      mesa-tomate-driver): adiciona publicar-tudo.sh, commit com
 #      identidade padrao, pull --rebase origin main, push origin main.
-#   3. Executa ./publicar-tudo.sh da raiz do nix-conf (valida,
+#   3. Executa ./scripts/publicar-tudo.sh da raiz do nix-conf (valida,
 #      publica, atualiza flake.lock input por input, roda
 #      nix flake check --no-update-lock-file).
 #   4. Imprime o comando do rebuild privilegiado para voce executar
@@ -71,7 +71,7 @@ if ! grep -qE '^\.superpowers/sdd/$' .gitignore 2>/dev/null; then
   printf '\n# Evidence directories (excluídas dos commits por contrato)\n.superpowers/sdd/\ndocs/superpowers/\n' >> .gitignore
 fi
 
-git add .gitignore publicar-tudo.sh
+git add .gitignore scripts/publicar-tudo.sh
 
 if ! git diff --cached --quiet; then
   commit_with_identity "$NIX_CONF_ROOT" "chore: ignore evidence dirs; ensure publicar-tudo.sh executable"
@@ -131,7 +131,7 @@ done
 step "Executar publicar-tudo.sh"
 
 cd "$NIX_CONF_ROOT"
-./publicar-tudo.sh
+./scripts/publicar-tudo.sh
 
 # ------------------------------------------------------------------
 # 4. Rebuild privilegiado (somente o usuario executa)
